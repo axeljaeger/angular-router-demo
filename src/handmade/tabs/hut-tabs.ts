@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { HUTS } from '../../app/huts/huts';
-import { BedsTab, KitchenTab } from './other-tabs';
+import { Component, computed, input, signal } from '@angular/core';
+import { findHut } from '../../app/huts/huts';
+import { BedsTab } from './beds-tab';
+import { KitchenTab } from './kitchen-tab';
 import { WayTab } from './way-tab';
 
 @Component({
@@ -9,6 +10,7 @@ import { WayTab } from './way-tab';
   templateUrl: './hut-tabs.html',
 })
 export class HutTabs {
-  protected readonly hut = HUTS[1]!;
+  readonly hutId = input.required<string>();
+  protected readonly hut = computed(() => findHut(this.hutId()));
   protected readonly tab = signal<'way' | 'beds' | 'kitchen'>('way');
 }

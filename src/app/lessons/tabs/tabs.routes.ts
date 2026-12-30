@@ -5,8 +5,9 @@ import { KitchenTab } from './kitchen-tab';
 import { WayTab } from './way-tab';
 
 export default [
+  { path: '', pathMatch: 'full', redirectTo: 'karwinkel' },
   {
-    path: '',
+    path: ':hutId',
     component: HutTabs,
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'way' },

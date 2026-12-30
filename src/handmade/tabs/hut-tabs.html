@@ -1,11 +1,13 @@
-<h4>{{ hut.name }}</h4>
+<h4>{{ hut()?.name }}</h4>
 <div class="tabs" role="tablist">
   <button role="tab" [class.active]="tab() === 'way'" [attr.aria-selected]="tab() === 'way'" (click)="tab.set('way')">Way up</button>
   <button role="tab" [class.active]="tab() === 'beds'" [attr.aria-selected]="tab() === 'beds'" (click)="tab.set('beds')">Beds</button>
   <button role="tab" [class.active]="tab() === 'kitchen'" [attr.aria-selected]="tab() === 'kitchen'" (click)="tab.set('kitchen')">Kitchen</button>
 </div>
-@switch (tab()) {
-  @case ('way') { <app-way-tab [hut]="hut" /> }
-  @case ('beds') { <app-beds-tab [hut]="hut" /> }
-  @case ('kitchen') { <app-kitchen-tab /> }
+@if (hut(); as hut) {
+  @switch (tab()) {
+    @case ('way') { <app-way-tab [hut]="hut" /> }
+    @case ('beds') { <app-beds-tab [hut]="hut" /> }
+    @case ('kitchen') { <app-kitchen-tab /> }
+  }
 }

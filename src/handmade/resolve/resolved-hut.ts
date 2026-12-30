@@ -1,20 +1,18 @@
-import { Component, inject, resource } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
-import { map } from 'rxjs';
+import { Component, inject, input, resource } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { HutFacts } from '../../app/huts/hut-facts';
 import { HutService } from '../../app/huts/hut-service';
 
 @Component({
   selector: 'app-resolved-hut',
-  imports: [HutFacts],
+  imports: [DecimalPipe, HutFacts, RouterLink],
   templateUrl: './resolved-hut.html',
 })
 export class ResolvedHut {
+  readonly hutId = input.required<string>();
+  readonly unit = input<string>();
   private readonly service = inject(HutService);
-  private readonly hutId = toSignal(
-    inject(ActivatedRoute).paramMap.pipe(map((params) => params.get('hutId') ?? undefined)),
-  );
 
   protected readonly hut = resource({
     params: () => this.hutId(),

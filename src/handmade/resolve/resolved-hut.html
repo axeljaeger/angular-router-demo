@@ -4,5 +4,10 @@
   <p role="alert">This hut could not be loaded.</p>
 } @else if (hut.hasValue()) {
   <app-hut-facts [hut]="hut.value()" />
+  <p>Altitude: {{ hut.value().altitude * (unit() === 'ft' ? 3.281 : 1) | number: '1.0-0' }} {{ unit() ?? 'm' }}</p>
+  <nav class="picks">
+    <a [routerLink]="[]" [queryParams]="{ unit: 'm' }">Metres</a>
+    <a [routerLink]="[]" [queryParams]="{ unit: 'ft' }">Feet</a>
+  </nav>
   <button type="button" (click)="hut.reload()">Load again</button>
 }

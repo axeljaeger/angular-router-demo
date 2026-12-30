@@ -1,5 +1,10 @@
 <div class="picks">
   <button type="button" (click)="open('flora')">Alpine flowers</button>
   <button type="button" (click)="open('knots')">Knots</button>
+  @if (pages()['marmots']) {
+    <button type="button" (click)="open('marmots')">Marmots</button>
+  } @else {
+    <button type="button" (click)="install()">Install the marmot plugin</button>
+  }
 </div>
 <ng-container *ngComponentOutlet="page()" />

@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { HUTS } from '../../huts/huts';
+import { findHut } from '../../huts/huts';
 
 @Component({
   selector: 'app-hut-tabs',
@@ -8,5 +8,6 @@ import { HUTS } from '../../huts/huts';
   templateUrl: './hut-tabs.html',
 })
 export class HutTabs {
-  protected readonly hut = HUTS[1]!;
+  readonly hutId = input.required<string>();
+  protected readonly hut = computed(() => findHut(this.hutId()));
 }

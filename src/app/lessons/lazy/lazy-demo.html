@@ -1,9 +1,12 @@
 <ul class="rows">
-  @for (page of pages; track page.path) {
+  @for (page of pages(); track page.path) {
     <li>
       <a [routerLink]="page.path">{{ page.name }}</a>
       <app-load-state [attr.data-testid]="page.path" [path]="page.path" />
     </li>
   }
 </ul>
+@if (!installed()) {
+  <button type="button" (click)="install()" i18n="@@lazy.install">Install the marmot plugin</button>
+}
 <router-outlet />

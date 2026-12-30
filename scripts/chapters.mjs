@@ -33,11 +33,20 @@ export const CHAPTERS = {
       [['hut-details.html'], ['lessons/matrix/hut-details.html']],
     ],
   },
+  format: {
+    both: ['lessons/format/format.routes.ts'],
+    rows: [
+      [['tour-plan.html'], ['lessons/format/tour-plan.html']],
+      [['tour-plan.ts'], ['lessons/format/tour-plan.ts']],
+      [['list-param.ts'], ['routing/short-lists.serializer.ts', `${CONFIG}#UrlSerializer`]],
+    ],
+  },
   tabs: {
     rows: [
       [['hut-tabs.html'], ['lessons/tabs/hut-tabs.html']],
       [['hut-tabs.ts'], ['lessons/tabs/hut-tabs.ts']],
       [['way-tab.ts'], ['lessons/tabs/way-tab.ts']],
+      [['beds-tab.ts'], ['lessons/tabs/beds-tab.ts']],
       [[], ['lessons/tabs/tabs.routes.ts']],
     ],
   },
@@ -58,6 +67,14 @@ export const CHAPTERS = {
       [['catch-all-page.ts'], ['lessons/urls/nearest-hut.ts', 'lessons/urls/coordinates.ts']],
     ],
   },
+  address: {
+    rows: [
+      [['address.routes.ts'], ['lessons/address/address.routes.ts']],
+      [['hut-gallery.html'], ['lessons/address/hut-gallery.html']],
+      [['hut-gallery.ts'], ['lessons/address/hut-gallery.ts']],
+      [['masked-navigation.ts'], []],
+    ],
+  },
   access: {
     rows: [
       [['access.routes.ts'], ['lessons/access/access.routes.ts']],
@@ -73,13 +90,22 @@ export const CHAPTERS = {
       [[], ['lessons/unsaved/unsaved.routes.ts', `${CONFIG}#withRouterConfig`]],
     ],
   },
+  state: {
+    both: ['lessons/state/state.routes.ts'],
+    rows: [
+      [['pick-room.html'], ['lessons/state/pick-room.html']],
+      [['pick-room.ts'], ['lessons/state/pick-room.ts']],
+      [['reserved.html'], ['lessons/state/reserved.html']],
+      [['reserved.ts'], ['lessons/state/reserved.ts']],
+      [['handover.ts'], []],
+    ],
+  },
   resolve: {
     rows: [
       [['resolved-hut.html'], ['lessons/resolve/resolved-hut.html']],
       [['resolved-hut.ts'], ['lessons/resolve/resolved-hut.ts', 'lessons/resolve/resolvers.ts']],
       [[], ['lessons/resolve/resolve.routes.ts']],
       [[], ['routing/failed-navigation.ts', `${CONFIG}#withNavigationErrorHandler`]],
-      [[], ['shell/app.html#progress', 'shell/app.ts#progress']],
     ],
   },
   resources: {
@@ -101,7 +127,7 @@ export const CHAPTERS = {
     rows: [
       [['lazy-demo.html'], ['lessons/lazy/lazy-demo.html']],
       [['lazy-demo.ts'], ['lessons/lazy/lazy-demo.ts']],
-      [[], ['lessons/lazy/lazy.routes.ts', 'routing/preload-marked.ts', `${CONFIG}#withPreloading`]],
+      [[], ['lessons/lazy/lazy.routes.ts', 'lessons/lazy/plugins.ts', 'routing/preload-marked.ts', `${CONFIG}#withPreloading`]],
     ],
   },
   scope: {
@@ -117,6 +143,21 @@ export const CHAPTERS = {
       [['reuse-demo.html'], ['lessons/reuse/reuse-demo.html']],
       [['reuse-demo.ts'], ['lessons/reuse/reuse-demo.ts']],
       [[], ['lessons/reuse/reuse.routes.ts', 'routing/keep-alive.strategy.ts', `${CONFIG}#RouteReuseStrategy`]],
+    ],
+  },
+  active: {
+    both: ['lessons/active/active.routes.ts'],
+    rows: [
+      [['active-demo.html'], ['lessons/active/active-demo.html']],
+      [['active-demo.ts'], ['lessons/active/active-demo.ts']],
+    ],
+  },
+  progress: {
+    rows: [
+      [['progress-demo.html'], ['lessons/progress/progress-demo.html']],
+      [['progress-demo.ts'], ['lessons/progress/progress-demo.ts']],
+      [['visited-hut.ts'], ['lessons/progress/visited-hut.ts', 'lessons/progress/progress.routes.ts']],
+      [['activity.ts'], ['lessons/progress/page-views.ts']],
     ],
   },
   transitions: {

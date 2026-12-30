@@ -1,0 +1,8 @@
+<ul class="rows">
+  @for (hut of huts; track hut.id) {
+    <li>
+      {{ hut.name }}
+      <a routerLink="reserved" [state]="{ reservation: { hut: hut.name, nights: 2 } }" i18n="@@state.reserve">Reserve two nights</a>
+    </li>
+  }
+</ul>

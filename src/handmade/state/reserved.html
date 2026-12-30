@@ -1,0 +1,6 @@
+@if (reservation(); as reservation) {
+  <p>Reserved: {{ reservation.hut }}, nights: {{ reservation.nights }}</p>
+} @else {
+  <p>Nothing was handed over. Somebody opened this address directly.</p>
+}
+<a class="button" routerLink="..">Pick another hut</a>

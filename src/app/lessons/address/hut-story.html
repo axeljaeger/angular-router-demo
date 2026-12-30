@@ -1,0 +1,5 @@
+@if (hut(); as hut) {
+  <p i18n="@@address.full">The full page. This is what others see when you share the address.</p>
+  <app-hut-facts class="large" [hut]="hut" />
+}
+<a class="button" routerLink="/address" i18n="@@address.all">All huts</a>

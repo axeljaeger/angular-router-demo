@@ -1,0 +1,6 @@
+@if (reservation) {
+  <p data-testid="reservation" i18n="@@state.done">Reserved: {{ reservation.hut }}, nights: {{ reservation.nights }}</p>
+} @else {
+  <p i18n="@@state.nothing">Nothing was handed over. Somebody opened this address directly.</p>
+}
+<a class="button" routerLink=".." i18n="@@state.again">Pick another hut</a>

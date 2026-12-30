@@ -2,6 +2,7 @@ import { type ApplicationConfig, inject, provideBrowserGlobalErrorListeners } fr
 import {
   RouteReuseStrategy,
   TitleStrategy,
+  UrlSerializer,
   provideRouter,
   withAutoCleanupInjectors,
   withComponentInputBinding,
@@ -17,6 +18,7 @@ import { routes } from './app.routes';
 import { FailedNavigation } from './routing/failed-navigation';
 import { KeepAliveStrategy } from './routing/keep-alive.strategy';
 import { PreloadMarked } from './routing/preload-marked';
+import { ShortLists } from './routing/short-lists.serializer';
 import { SiteTitleStrategy } from './routing/site-title.strategy';
 import { prepareTransition } from './routing/transitions';
 import { DefaultErrorPage } from './shell/default-error-page';
@@ -50,6 +52,7 @@ export const appConfig: ApplicationConfig = {
     ),
     { provide: TitleStrategy, useClass: SiteTitleStrategy },
     { provide: RouteReuseStrategy, useClass: KeepAliveStrategy },
+    { provide: UrlSerializer, useClass: ShortLists },
     // #endregion provide-router
   ],
 };

@@ -1,7 +1,8 @@
-import { APP_BASE_HREF } from '@angular/common';
+import { APP_BASE_HREF, Location } from '@angular/common';
 import { Component, computed, inject, LOCALE_ID } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { LESSON_GROUPS } from '../lessons/lessons';
+import { PageViews } from '../lessons/progress/page-views';
 import { FailedNavigation } from '../routing/failed-navigation';
 import { RouterTrace } from './router-trace';
 
@@ -12,16 +13,15 @@ import { RouterTrace } from './router-trace';
 })
 export class App {
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly baseHref = inject(APP_BASE_HREF);
   protected readonly locale = inject(LOCALE_ID);
   protected readonly failed = inject(FailedNavigation);
   protected readonly groups = LESSON_GROUPS;
 
-  // #region progress
   protected readonly navigating = computed(
     () => this.router.currentNavigation() !== null,
   );
-  // #endregion progress
 
   /** The same page in the other languages. A plain link, because the app has to restart. */
   protected readonly locales = computed(() => {
@@ -31,12 +31,13 @@ export class App {
       { code: 'de', name: 'Deutsch' },
     ].map((entry) => ({
       ...entry,
-      href: this.baseHref.replace(/[^/]+\/$/, `${entry.code}`) + this.router.url,
+      href: this.baseHref.replace(/[^/]+\/$/, `${entry.code}`) + this.location.path(true),
     }));
   });
 
   constructor() {
-    // Starts recording before the first navigation.
+    // Both start recording before the first navigation.
     inject(RouterTrace);
+    inject(PageViews);
   }
 }

@@ -19,6 +19,6 @@ export class DemoFrame {
     // Both are plain getters. The signal says when to read them again.
     this.router.lastSuccessfulNavigation();
     this.navigations();
-    return { url: decodeURI(this.router.url), title: this.title.getTitle() };
+    return { url: decodeURI(this.location.path(true)), title: this.title.getTitle() };
   });
 }
