@@ -43,6 +43,12 @@ The language in the URL (`/de/...`) is native too: `APP_BASE_HREF` keeps it out 
 
 Not shown: hash URLs, `UrlHandlingStrategy`, blocking or disabled initial navigation, server rendering and the experimental integration with the browser's Navigation API.
 
+## Deployment
+
+Every push to `main` that passes all checks is published to https://axeljaeger.github.io/angular-router-demo/ by the `deploy` job in `.github/workflows/ci.yml`. It needs "GitHub Actions" as the source under Settings > Pages.
+
+GitHub Pages cannot rewrite unknown paths. `scripts/prepare-pages.mjs` therefore adds a `404.html` and one `index.html` per language and chapter.
+
 ## Structure
 
 | Path | Content |

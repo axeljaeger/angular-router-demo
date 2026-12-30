@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, type Routes } from '@angular/router';
 import { HUTS } from '../huts/huts';
 
@@ -10,7 +10,7 @@ import { HUTS } from '../huts/huts';
   template: `
     <label class="field">
       <span i18n="@@filters.search">Hut name contains</span>
-      <input type="search" [value]="q()" (input)="search(box.value)" #box />
+      <input type="search" [value]="draft()" (input)="search(box.value)" #box />
     </label>
     <nav class="picks">
       <a [routerLink]="[]" [queryParams]="{ sort: 'name' }" queryParamsHandling="merge" scroll="manual" i18n="@@filters.byName">By name</a>
@@ -34,6 +34,9 @@ export class HutSearch {
   readonly q = input('', { transform: (value?: string) => value ?? '' });
   readonly sort = input<string>();
 
+  // Follows the URL, but never overwrites what was just typed.
+  protected readonly draft = linkedSignal(() => this.q());
+
   protected readonly huts = computed(() =>
     HUTS.filter((hut) => hut.name.toLowerCase().includes(this.q().toLowerCase())).sort((a, b) =>
       this.sort() === 'altitude' ? b.altitude - a.altitude : a.name.localeCompare(b.name),
@@ -41,6 +44,7 @@ export class HutSearch {
   );
 
   protected search(q: string): void {
+    this.draft.set(q);
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { q: q || null }, // null removes the parameter
