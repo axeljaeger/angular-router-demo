@@ -1,0 +1,40 @@
+<div class="lesson-head">
+  <h1>{{ lesson().title }}</h1>
+  @if (lesson().preview) {
+    <p class="preview" i18n="@@lesson.preview">Developer preview: this API can still change in a minor release.</p>
+  }
+</div>
+
+@if (lesson().tryIt) {
+  <p class="try"><strong i18n="@@lesson.try">Try it:</strong> {{ lesson().tryIt }}</p>
+  <app-demo-frame><router-outlet /></app-demo-frame>
+}
+
+<div class="versus">
+  <section aria-labelledby="by-hand">
+    <h2 id="by-hand" i18n="@@lesson.byHand">By hand</h2>
+    <p>{{ lesson().byHand }}</p>
+    <app-code-block caption="Typical code, not used in this app" i18n-caption="@@lesson.byHandCaption" [code]="byHand()" />
+  </section>
+  <section aria-labelledby="native" class="native">
+    <h2 id="native" i18n="@@lesson.native">With the router</h2>
+    <p>{{ lesson().native }}</p>
+    @for (excerpt of native(); track $index) {
+      <app-code-block [caption]="excerpt.file" [code]="excerpt.code" />
+    }
+  </section>
+</div>
+
+@if (lesson().limits) {
+  <p class="limits"><strong i18n="@@lesson.limits">Keep in mind:</strong> {{ lesson().limits }}</p>
+}
+
+<p class="apis">
+  @for (api of apis(); track api.name) {
+    <a [href]="api.url" target="_blank" rel="noopener"><code>{{ api.label }}</code></a>
+  }
+</p>
+
+@if (next(); as next) {
+  <a class="signpost" [routerLink]="['/', next.id]">{{ next.title }}</a>
+}
