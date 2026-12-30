@@ -327,7 +327,8 @@ button:hover,
 }
 
 button.primary,
-button[aria-pressed='true'] {
+button[aria-pressed='true'],
+.picks a[aria-current] {
   background: var(--sign);
   border-color: var(--on-sign);
   color: var(--on-sign);
@@ -656,7 +657,7 @@ app-lesson-page > .signpost {
   justify-self: start;
 }
 
-.frame-body p strong {
+.frame-body p > :is(strong, code) {
   margin-left: 0.3em;
 }
 

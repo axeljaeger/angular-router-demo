@@ -58,6 +58,29 @@ describe('routes', () => {
     expect(harness.routeNativeElement?.textContent).toContain(text);
   });
 
+  it.each([
+    ['/lists', 'undefined', 0],
+    ['/lists?hut=gamsegg', '"gamsegg"', 1],
+    ['/lists?hut=gamsegg&hut=silberkar', '["gamsegg","silberkar"]', 2],
+  ])('reads the list in %s as %s', async (url, value, count) => {
+    const harness = await RouterTestingHarness.create(url);
+    const shown = harness.routeNativeElement?.querySelector('[data-testid=value]')?.textContent;
+    expect(shown?.replace(/\s/g, '')).toBe(value);
+    expect(harness.routeNativeElement?.querySelectorAll('app-hut-facts')).toHaveLength(count);
+  });
+
+  it('keeps matrix params on the way to a child and back', async () => {
+    const harness = await RouterTestingHarness.create('/matrix/huts;sort=altitude;beds=30');
+    const names = () => [...harness.routeNativeElement!.querySelectorAll('.rows a')].map((link) => link.textContent);
+    expect(names()).toEqual(['Murmelboden', 'Nebelstein', 'Gamsegg']);
+    harness.routeNativeElement!.querySelector<HTMLAnchorElement>('.rows a')!.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/matrix/huts;sort=altitude;beds=30/murmelboden');
+    harness.routeNativeElement!.querySelector<HTMLAnchorElement>('a.button')!.click();
+    await harness.fixture.whenStable();
+    expect(TestBed.inject(Router).url).toBe('/matrix/huts;sort=altitude;beds=30');
+  });
+
   it('computes the title from the params', async () => {
     const harness = await RouterTestingHarness.create('/titles/hut/karwinkel');
     expect(TestBed.inject(Title).getTitle()).toBe('Karwinkel · Waypost');

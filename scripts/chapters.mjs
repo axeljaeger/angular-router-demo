@@ -18,6 +18,21 @@ export const CHAPTERS = {
       [['hut-search.ts', 'filter-store.ts'], ['lessons/filters/hut-search.ts', `${CONFIG}#withComponentInputBinding`]],
     ],
   },
+  lists: {
+    both: ['lessons/lists/lists.routes.ts'],
+    rows: [
+      [['hut-compare.html'], ['lessons/lists/hut-compare.html']],
+      [['hut-compare.ts'], ['lessons/lists/hut-compare.ts']],
+    ],
+  },
+  matrix: {
+    both: ['lessons/matrix/matrix.routes.ts'],
+    rows: [
+      [['hut-table.html'], ['lessons/matrix/hut-table.html']],
+      [['hut-table.ts'], ['lessons/matrix/hut-table.ts']],
+      [['hut-details.html'], ['lessons/matrix/hut-details.html']],
+    ],
+  },
   tabs: {
     rows: [
       [['hut-tabs.html'], ['lessons/tabs/hut-tabs.html']],

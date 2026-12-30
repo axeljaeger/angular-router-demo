@@ -12,6 +12,8 @@ import { CrashPage } from './errors/crash-page';
 import { KnownHut } from './errors/known-hut';
 import { HutSearch } from './filters/hut-search';
 import { LazyDemo } from './lazy/lazy-demo';
+import { HutCompare } from './lists/hut-compare';
+import { HutTable } from './matrix/hut-table';
 import { PanelLayout } from './panel/panel-layout';
 import { ResolvedHut } from './resolve/resolved-hut';
 import { HutWeather } from './resources/hut-weather';
@@ -32,6 +34,8 @@ const routes: Routes = [
   { path: 'errors/hut/:hutId', component: KnownHut },
   { path: 'filters', component: HutSearch },
   { path: 'lazy', component: LazyDemo },
+  { path: 'lists', component: HutCompare },
+  { path: 'matrix', component: HutTable },
   { path: 'panel', component: PanelLayout },
   { path: 'resolve/:hutId', component: ResolvedHut },
   { path: 'resources/:hutId', component: HutWeather },
@@ -67,6 +71,9 @@ describe('hand-written code', () => {
     ['/errors/hut/atlantis', 'We do not know this hut'],
     ['/filters', 'Nebelstein'],
     ['/lazy', 'Knots'],
+    ['/lists?huts=gamsegg,silberkar', 'Silberkar'],
+    ['/matrix?options=%7B%22beds%22:50%7D', 'Gamsegg'],
+    ['/matrix?options=broken', 'Nebelstein'],
     ['/panel', 'Nebelstein'],
     ['/resolve/gamsegg', 'Gamsegg'],
     ['/resolve/atlantis', 'could not be loaded'],

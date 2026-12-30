@@ -1,6 +1,8 @@
 export type LessonId =
   | 'inputs'
   | 'filters'
+  | 'lists'
+  | 'matrix'
   | 'tabs'
   | 'panel'
   | 'urls'
@@ -57,6 +59,28 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         native: $localize`:@@filters.native:The query params are the state. Merging keeps the other filters, and replaceUrl avoids a history entry per key stroke.`,
         tryIt: $localize`:@@filters.try:Type something, sort, then reload the browser tab or copy the address into a new one.`,
         apis: ['QueryParamsHandling', 'Router', 'RouterLink'],
+      },
+      {
+        id: 'lists',
+        short: $localize`:@@lists.short:Lists`,
+        title: $localize`:@@lists.title:Keep a list in the URL`,
+        insteadOf: $localize`:@@lists.insteadOf:join(',') and split(',')`,
+        byHand: $localize`:@@lists.byHand:The list becomes one text with commas and is taken apart again. That works until a value contains a comma itself.`,
+        native: $localize`:@@lists.native:An array in queryParams becomes one param per value: hut=a&hut=b. Special characters are escaped, and an empty array removes the param.`,
+        tryIt: $localize`:@@lists.try:Select a single hut and look at the value from the URL. Then reload the browser tab: the array has turned into a plain string.`,
+        limits: $localize`:@@lists.limits:A URL cannot tell a single value from a list with one entry. After a link inside the app the input still gets the array, but after a reload or from a shared link it gets a string. Handle both, as shown here, or use queryParamMap.getAll(), which always returns an array.`,
+        apis: ['Params', 'ParamMap', 'RouterLink'],
+      },
+      {
+        id: 'matrix',
+        short: $localize`:@@matrix.short:Objects`,
+        title: $localize`:@@matrix.title:Keep an object in the URL`,
+        insteadOf: $localize`:@@matrix.insteadOf:JSON.stringify() into a query param`,
+        byHand: $localize`:@@matrix.byHand:The options are packed into one query param as JSON. The address is hard to read, broken JSON has to be caught, and every link on the way has to pass the param on.`,
+        native: $localize`:@@matrix.native:An object after a path segment becomes its matrix params: huts;sort=altitude;beds=30. They belong to this segment, so relative links to a hut and back keep them.`,
+        tryIt: $localize`:@@matrix.try:Sort and filter, open a hut and go back to the list. Watch where the options are in the address.`,
+        limits: $localize`:@@matrix.limits:The object has to be flat, and every value arrives as text. An array would become one text with commas, so lists belong in repeated query params.`,
+        apis: ['Params', 'UrlSegment', 'RouterLink'],
       },
       {
         id: 'tabs',

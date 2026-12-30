@@ -1,6 +1,6 @@
 # Waypost: what the Angular Router already does for you
 
-A demo app for the native features of the Angular Router. Each of the 17 chapters takes something teams tend to build themselves, shows careful hand-written code with current Angular, runs the native solution live and shows its source.
+A demo app for the native features of the Angular Router. Each of the 19 chapters takes something teams tend to build themselves, shows careful hand-written code with current Angular, runs the native solution live and shows its source.
 
 The app speaks English and German.
 
@@ -21,6 +21,8 @@ Open http://localhost:4200. There is no backend. A service with an artificial de
 | --- | --- | --- |
 | Params as inputs | subscribing to `paramMap` | `withComponentInputBinding` |
 | Filters | filter service with local storage | query params, `queryParamsHandling`, `replaceUrl` |
+| Lists | `join(',')` and `split(',')` | repeated query params |
+| Objects | `JSON.stringify()` into a query param | matrix params |
 | Tabs | signal and `@switch` | child routes, `RouterLinkActive`, `routerOutletData` |
 | Side panel | panel service with `open()` and `close()` | named outlets |
 | Special URLs | catch-all page with a regular expression | `UrlMatcher`, `redirectTo` as a function |

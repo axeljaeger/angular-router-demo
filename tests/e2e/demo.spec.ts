@@ -12,7 +12,7 @@ test('every chapter opens without an error, in both languages', async ({ page })
   for (const [locale, name] of [['en', 'Waypost'], ['de', 'Wegweiser']] as const) {
     await page.goto(`/${locale}`);
     const links = page.locator('nav.lessons a');
-    await expect(links).toHaveCount(17);
+    await expect(links).toHaveCount(19);
     for (const link of await links.all()) {
       await link.click();
       await expect(link).toHaveAttribute('aria-current', 'page');
@@ -41,6 +41,21 @@ test('filters survive a reload and add no history entries', async ({ page }) => 
   await expect(page.locator('.rows li')).toHaveText([/Silberkar/, /Karwinkel/]);
   await page.goBack();
   await expect(url(page)).toHaveText('/filters');
+});
+
+test('a list with one entry is an array until the page is reloaded', async ({ page }) => {
+  await page.goto('/en/lists');
+  const value = page.getByTestId('value');
+  await page.getByRole('link', { name: 'Gamsegg' }).click();
+  await expect(url(page)).toHaveText('/lists?hut=gamsegg');
+  await expect(value).toHaveText('[ "gamsegg" ]');
+  await page.reload();
+  await expect(value).toHaveText('"gamsegg"');
+  await page.getByRole('link', { name: 'Silberkar' }).click();
+  await expect(url(page)).toHaveText('/lists?hut=gamsegg&hut=silberkar');
+  await page.getByRole('link', { name: 'Gamsegg' }).click();
+  await page.getByRole('link', { name: 'Silberkar' }).click();
+  await expect(url(page)).toHaveText('/lists');
 });
 
 test('the side panel is independent of the page', async ({ page }) => {

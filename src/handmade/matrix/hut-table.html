@@ -1,0 +1,14 @@
+<nav class="picks">
+  <a [routerLink]="[]" [queryParams]="packed({ sort: 'name' })">By name</a>
+  <a [routerLink]="[]" [queryParams]="packed({ sort: 'altitude' })">Highest first</a>
+  <a [routerLink]="[]" [queryParams]="packed({ beds: 0 })">Any size</a>
+  <a [routerLink]="[]" [queryParams]="packed({ beds: 30 })">At least 30 beds</a>
+</nav>
+<ul class="rows">
+  @for (hut of huts(); track hut.id) {
+    <li>
+      <a [routerLink]="hut.id" queryParamsHandling="preserve">{{ hut.name }}</a>
+      <span>{{ hut.altitude | number }} m, {{ hut.beds }} beds</span>
+    </li>
+  }
+</ul>

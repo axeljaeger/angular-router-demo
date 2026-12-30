@@ -8,6 +8,8 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', component: Home },
   chapter('inputs', () => import('./lessons/inputs/inputs.routes')),
   chapter('filters', () => import('./lessons/filters/filters.routes')),
+  chapter('lists', () => import('./lessons/lists/lists.routes')),
+  chapter('matrix', () => import('./lessons/matrix/matrix.routes')),
   chapter('tabs', () => import('./lessons/tabs/tabs.routes')),
   chapter('panel', () => import('./lessons/panel/panel.routes')),
   chapter('urls', () => import('./lessons/urls/urls.routes')),
