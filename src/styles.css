@@ -90,7 +90,7 @@ app-hut-profile {
 /* Shell */
 .top,
 .layout {
-  max-width: 82rem;
+  max-width: 96rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 3vw, 2rem);
 }
@@ -558,16 +558,30 @@ summary {
 /* Code */
 .versus {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 2rem;
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
 }
 
+/* Both sides share the rows, so template stands next to template. */
 .versus section {
   display: grid;
-  gap: 0.75rem;
+  grid-row: 1 / span var(--rows);
+  grid-template-rows: subgrid;
   padding-top: 0.75rem;
   border-top: 0.3rem solid var(--line);
+}
+
+.side-head,
+.cell,
+.both {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.cell {
+  gap: 1.5rem;
 }
 
 .versus .native {
@@ -594,6 +608,44 @@ pre {
 figcaption {
   font-size: 0.875rem;
   color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+
+figcaption strong {
+  margin-right: 0.6em;
+  color: var(--ink);
+}
+
+.source-note {
+  max-width: 70ch;
+  color: var(--quiet);
+}
+
+/* Names come from the CSS variables theme of Shiki. */
+.token-keyword {
+  color: light-dark(#a8291f, #ff9d8a);
+}
+
+.token-string,
+.token-string-expression {
+  color: light-dark(#1f5f8b, #9fcdf0);
+}
+
+.token-function {
+  color: light-dark(#6a3fa0, #d3b5f5);
+}
+
+.token-constant {
+  color: light-dark(#1b6440, #8fd3a8);
+}
+
+.token-parameter {
+  color: light-dark(#7a4a00, #f0c274);
+}
+
+.token-comment {
+  color: var(--quiet);
+  font-style: italic;
 }
 
 .apis {
@@ -602,6 +654,10 @@ figcaption {
 
 app-lesson-page > .signpost {
   justify-self: start;
+}
+
+.frame-body p strong {
+  margin-left: 0.3em;
 }
 
 .frame-body p button {
@@ -657,7 +713,7 @@ app-home app-code-block {
   animation-duration: 300ms;
 }
 
-/* The link said info="next" or info="previous". */
+/* Types that the navigation passes on: next or previous. */
 html:active-view-transition-type(next) {
   &::view-transition-new(root) {
     animation-name: from-right;
@@ -687,6 +743,16 @@ html:active-view-transition-type(previous) {
   .versus,
   .split {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .versus section {
+    grid-row: auto;
+    grid-template-rows: none;
+    gap: 1.5rem;
+  }
+
+  .cell:empty {
+    display: none;
   }
 }
 

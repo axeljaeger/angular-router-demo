@@ -1,0 +1,5 @@
+<nav class="breadcrumbs" aria-label="Breadcrumbs" i18n-aria-label="@@titles.breadcrumbs">
+  @for (crumb of crumbs(); track crumb.url) {
+    <a [routerLink]="crumb.url">{{ crumb.title }}</a>
+  }
+</nav>

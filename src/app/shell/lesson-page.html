@@ -10,20 +10,45 @@
   <app-demo-frame><router-outlet /></app-demo-frame>
 }
 
-<div class="versus">
+@if (code().both.length) {
+  <section class="both">
+    <h2 i18n="@@lesson.both">The same in both versions</h2>
+    @for (excerpt of code().both; track excerpt.file) {
+      <app-code-block [excerpt]="excerpt" />
+    }
+  </section>
+}
+
+<div class="versus" [style.--rows]="code().rows.length + 1">
   <section aria-labelledby="by-hand">
-    <h2 id="by-hand" i18n="@@lesson.byHand">By hand</h2>
-    <p>{{ lesson().byHand }}</p>
-    <app-code-block caption="Typical code, not used in this app" i18n-caption="@@lesson.byHandCaption" [code]="byHand()" />
+    <div class="side-head">
+      <h2 id="by-hand" i18n="@@lesson.byHand">By hand</h2>
+      <p>{{ lesson().byHand }}</p>
+    </div>
+    @for (row of code().rows; track $index) {
+      <div class="cell">
+        @for (excerpt of row.byHand; track excerpt.file) {
+          <app-code-block [excerpt]="excerpt" />
+        }
+      </div>
+    }
   </section>
   <section aria-labelledby="native" class="native">
-    <h2 id="native" i18n="@@lesson.native">With the router</h2>
-    <p>{{ lesson().native }}</p>
-    @for (excerpt of native(); track $index) {
-      <app-code-block [caption]="excerpt.file" [code]="excerpt.code" />
+    <div class="side-head">
+      <h2 id="native" i18n="@@lesson.native">With the router</h2>
+      <p>{{ lesson().native }}</p>
+    </div>
+    @for (row of code().rows; track $index) {
+      <div class="cell">
+        @for (excerpt of row.native; track excerpt.file) {
+          <app-code-block [excerpt]="excerpt" />
+        }
+      </div>
     }
   </section>
 </div>
+
+<p class="source-note" i18n="@@lesson.sourceNote">The hand-written version is not used in this app. The other one is the running source. Imports, translation ids and test ids are left out on both sides.</p>
 
 @if (lesson().limits) {
   <p class="limits"><strong i18n="@@lesson.limits">Keep in mind:</strong> {{ lesson().limits }}</p>

@@ -1,0 +1,8 @@
+<app-breadcrumbs />
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="['hut', hut.id]">{{ hut.name }}</a>
+  }
+  <a routerLink="hut/silberkar/arrival" i18n="@@titles.arrivalLink">Getting to Silberkar</a>
+</nav>
+<router-outlet />

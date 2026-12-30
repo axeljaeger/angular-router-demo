@@ -28,7 +28,7 @@ import { CodeBlock } from './code-block';
     <section class="index">
       <h2 i18n="@@home.config">All of it is one provider</h2>
       <p i18n="@@home.configText">This is the complete router setup of this app. The code on every page is copied from the running source at build time.</p>
-      <app-code-block [caption]="config.file" [code]="config.code" />
+      <app-code-block [excerpt]="config" />
     </section>
   `,
 })

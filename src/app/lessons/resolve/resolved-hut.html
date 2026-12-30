@@ -1,0 +1,5 @@
+<app-hut-facts [hut]="hut()" />
+<p>
+  <ng-container i18n="@@resolve.loadedAt">Loaded at {{ loadedAt() | date: 'mediumTime' }}</ng-container>
+  <button type="button" (click)="reload()" i18n="@@resolve.reload">Load again</button>
+</p>

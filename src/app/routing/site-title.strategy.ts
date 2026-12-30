@@ -2,7 +2,6 @@ import { Service, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { type RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
-// #region title-strategy
 @Service()
 export class SiteTitleStrategy extends TitleStrategy {
   private readonly title = inject(Title);
@@ -13,4 +12,3 @@ export class SiteTitleStrategy extends TitleStrategy {
     this.title.setTitle(page ? `${page} · ${this.site}` : this.site);
   }
 }
-// #endregion title-strategy

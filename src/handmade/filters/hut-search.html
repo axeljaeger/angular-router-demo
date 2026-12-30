@@ -1,0 +1,16 @@
+<label class="field">
+  <span>Hut name contains</span>
+  <input type="search" [value]="filter.q()" (input)="filter.q.set(box.value)" #box />
+</label>
+<div class="picks">
+  <button type="button" (click)="filter.sort.set('name')">By name</button>
+  <button type="button" (click)="filter.sort.set('altitude')">Highest first</button>
+  <button type="button" (click)="filter.reset()">Reset</button>
+</div>
+<ul class="rows">
+  @for (hut of huts(); track hut.id) {
+    <li>{{ hut.name }} <span>{{ hut.altitude | number }} m</span></li>
+  } @empty {
+    <li>No hut matches. Shorten the name.</li>
+  }
+</ul>

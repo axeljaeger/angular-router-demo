@@ -1,6 +1,6 @@
 # Waypost: what the Angular Router already does for you
 
-A demo app for the native features of the Angular Router. Each of the 17 chapters takes something teams tend to build themselves, shows typical hand-written code, runs the native solution live and shows its source.
+A demo app for the native features of the Angular Router. Each of the 17 chapters takes something teams tend to build themselves, shows careful hand-written code with current Angular, runs the native solution live and shows its source.
 
 The app speaks English and German.
 
@@ -21,19 +21,19 @@ Open http://localhost:4200. There is no backend. A service with an artificial de
 | --- | --- | --- |
 | Params as inputs | subscribing to `paramMap` | `withComponentInputBinding` |
 | Filters | filter service with local storage | query params, `queryParamsHandling`, `replaceUrl` |
-| Tabs | `activeTab` field | child routes, `RouterLinkActive`, `routerOutletData` |
-| Side panel | panel service with `isOpen` | named outlets |
-| Special URLs | parsing `location.pathname` | `UrlMatcher`, `redirectTo` as a function |
-| Access | login check in `ngOnInit` | `canActivate`, `canMatch`, `RedirectCommand` |
+| Tabs | signal and `@switch` | child routes, `RouterLinkActive`, `routerOutletData` |
+| Side panel | panel service with `open()` and `close()` | named outlets |
+| Special URLs | catch-all page with a regular expression | `UrlMatcher`, `redirectTo` as a function |
+| Access | login check in every page | `canActivate`, `canMatch`, `RedirectCommand` |
 | Unsaved input | a check on every link | `canDeactivate`, `canceledNavigationResolution` |
-| Load first | loading and error flags | `resolve`, `withNavigationErrorHandler`, `currentNavigation` |
-| Load alongside (preview) | requests one after the other | `withRouterResources`, `nonBlocking` |
-| Error pages (preview) | redirect to `/404` | `errorComponent`, `withErrorBoundaries`, wildcard route |
-| Lazy loading | `import()` and `ViewContainerRef` | `loadComponent`, `loadChildren`, `PreloadingStrategy` |
+| Load first | loading and error states in every page | `resolve`, `withNavigationErrorHandler`, `currentNavigation` |
+| Load alongside (preview) | all requests in the page | `withRouterResources`, `nonBlocking` |
+| Error pages (preview) | global `ErrorHandler` and an error page | `errorComponent`, `withErrorBoundaries`, wildcard route |
+| Lazy loading | `import()` and `NgComponentOutlet` | `loadComponent`, `loadChildren`, `PreloadingStrategy` |
 | Wizards | root service with `reset()` | route `providers`, `withAutoCleanupInjectors` |
 | Keep pages alive | hidden pages in the DOM | `RouteReuseStrategy` |
-| Transitions | `setTimeout` before navigating | `withViewTransitions`, `info` |
-| Scrolling | `window.scrollTo(0, 0)` | `withInMemoryScrolling` |
+| Transitions | calling `startViewTransition()` | `withViewTransitions`, `info` |
+| Scrolling | remembering scroll positions | `withInMemoryScrolling` |
 | Titles and breadcrumbs | `setTitle()` in every page | `title`, `TitleStrategy` |
 | Tests | mocks of `Router` | `RouterTestingHarness` |
 
@@ -54,11 +54,12 @@ GitHub Pages cannot rewrite unknown paths. `scripts/prepare-pages.mjs` therefore
 | Path | Content |
 | --- | --- |
 | `src/app/app.config.ts` | The complete router setup. |
-| `src/app/lessons` | One file per chapter with its routes and components. `lessons.ts` holds the texts. |
+| `src/app/lessons` | One folder per chapter: `*.routes.ts`, components and templates. `lessons.ts` holds the texts. |
 | `src/app/routing` | Strategies and handlers that `app.config.ts` uses. |
 | `src/app/shell` | Page layout, chapter page, demo frame and the recording of router events. |
-| `src/handmade` | The hand-written counterparts. Type-checked, but never part of the app. |
-| `scripts/generate-excerpts.mjs` | Copies marked `#region`s of the source into the app, so the code shown is the code that runs. It only leaves out translation ids. |
+| `src/handmade` | The hand-written counterparts, one folder per chapter. Type-checked, but never part of the app. |
+| `scripts/chapters.mjs` | Which files each chapter shows next to each other. |
+| `scripts/generate-excerpts.mjs` | Copies these files into the app, so the code shown is the code that runs. It leaves out imports, translation ids and test ids, wraps long lines and highlights the syntax. |
 
 ## Commands
 

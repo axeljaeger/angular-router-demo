@@ -1,0 +1,19 @@
+<nav class="tabs">
+  <button type="button" [class.active]="view() === 'list'" (click)="view.set('list')">List</button>
+  <button type="button" [class.active]="view() === 'profiles'" (click)="view.set('profiles')">Profiles</button>
+</nav>
+<div class="split">
+  <div>
+    @if (view() === 'list') {
+      <app-panel-list />
+    } @else {
+      <app-panel-profiles />
+    }
+  </div>
+  <aside>
+    @if (panel.hut(); as hut) {
+      <app-hut-facts [hut]="hut" />
+      <button type="button" (click)="panel.close()">Close panel</button>
+    }
+  </aside>
+</div>

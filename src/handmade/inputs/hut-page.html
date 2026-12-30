@@ -1,0 +1,16 @@
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="['..', hut.id]" queryParamsHandling="preserve">{{ hut.name }}</a>
+  }
+</nav>
+@if (hut(); as hut) {
+  <app-hut-facts [hut]="hut" />
+  <p>
+    <ng-container>Altitude in the unit from the URL:</ng-container>
+    <strong data-testid="altitude">{{ hut.altitude * (unit() === 'ft' ? 3.281 : 1) | number: '1.0-0' }} {{ unit() }}</strong>
+  </p>
+}
+<nav class="picks">
+  <a [routerLink]="[]" [queryParams]="{ unit: 'm' }">Metres</a>
+  <a [routerLink]="[]" [queryParams]="{ unit: 'ft' }">Feet</a>
+</nav>

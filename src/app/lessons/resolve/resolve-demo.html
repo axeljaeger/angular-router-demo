@@ -1,0 +1,7 @@
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="hut.id">{{ hut.name }}</a>
+  }
+  <a routerLink="avalanche" i18n="@@resolve.broken">A hut that fails to load</a>
+</nav>
+<router-outlet />

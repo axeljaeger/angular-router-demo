@@ -1,0 +1,8 @@
+<nav class="tabs">
+  <a [routerLink]="[{ outlets: { primary: 'list' } }]" routerLinkActive="active" i18n="@@panel.list">List</a>
+  <a [routerLink]="[{ outlets: { primary: 'profiles' } }]" routerLinkActive="active" i18n="@@panel.profiles">Profiles</a>
+</nav>
+<div class="split">
+  <div><router-outlet /></div>
+  <aside><router-outlet name="aside" /></aside>
+</div>

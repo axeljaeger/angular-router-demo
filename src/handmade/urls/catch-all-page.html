@@ -1,0 +1,6 @@
+@if (position(); as position) {
+  <p>Closest to {{ position.lat | number: '1.1-4' }} / {{ position.lng | number: '1.1-4' }}:</p>
+}
+@if (hut(); as hut) {
+  <app-hut-facts [hut]="hut" />
+}

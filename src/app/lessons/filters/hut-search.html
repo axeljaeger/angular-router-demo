@@ -1,0 +1,16 @@
+<label class="field">
+  <span i18n="@@filters.search">Hut name contains</span>
+  <input type="search" [value]="draft()" (input)="search(box.value)" #box />
+</label>
+<nav class="picks">
+  <a [routerLink]="[]" [queryParams]="{ sort: 'name' }" queryParamsHandling="merge" scroll="manual" i18n="@@filters.byName">By name</a>
+  <a [routerLink]="[]" [queryParams]="{ sort: 'altitude' }" queryParamsHandling="merge" scroll="manual" i18n="@@filters.byAltitude">Highest first</a>
+  <a [routerLink]="[]" scroll="manual" i18n="@@filters.reset">Reset</a>
+</nav>
+<ul class="rows">
+  @for (hut of huts(); track hut.id) {
+    <li>{{ hut.name }} <span>{{ hut.altitude | number }} m</span></li>
+  } @empty {
+    <li i18n="@@filters.none">No hut matches. Shorten the name.</li>
+  }
+</ul>

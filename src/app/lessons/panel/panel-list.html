@@ -1,0 +1,8 @@
+<ul class="rows">
+  @for (hut of huts; track hut.id) {
+    <li>
+      <a [routerLink]="['/panel/huts', { outlets: { aside: ['hut', hut.id] } }]">{{ hut.name }}</a>
+      <span>{{ hut.altitude | number }} m</span>
+    </li>
+  }
+</ul>

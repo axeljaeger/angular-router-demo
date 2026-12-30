@@ -1,7 +1,6 @@
 import { inject } from '@angular/core';
 import { type ActivatedRouteSnapshot, Router, type ViewTransitionInfo } from '@angular/router';
 
-// #region prepare-transition
 /** Animates only between routes marked with data.animate. */
 export function prepareTransition({ transition, from, to }: ViewTransitionInfo): void {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +13,6 @@ export function prepareTransition({ transition, from, to }: ViewTransitionInfo):
   const info = inject(Router).currentNavigation()?.extras.info;
   if (info === 'next' || info === 'previous') transition.types?.add(info);
 }
-// #endregion prepare-transition
 
 function animates(route: ActivatedRouteSnapshot): boolean {
   let deepest = route;
