@@ -1,0 +1,9 @@
+<div class="tabs">
+  <button type="button" [class.active]="page() === 'kept'" (click)="page.set('kept')">Packing list, kept</button>
+  <button type="button" [class.active]="page() === 'fresh'" (click)="page.set('fresh')">Packing list, always new</button>
+</div>
+<!-- Stays in the DOM, only hidden. -->
+<app-packing-list [hidden]="page() !== 'kept'" />
+@if (page() === 'fresh') {
+  <app-packing-list />
+}

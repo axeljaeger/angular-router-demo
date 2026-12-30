@@ -1,0 +1,15 @@
+@if (hut.hasValue()) {
+  <app-hut-facts [hut]="hut.value()" />
+} @else if (hut.error()) {
+  <p role="alert">This hut could not be loaded.</p>
+} @else {
+  <p>Loading …</p>
+}
+<p>
+  @if (weather.isLoading()) {
+    Asking the weather station …
+  } @else if (weather.hasValue()) {
+    {{ weather.value().celsius }} °C, wind {{ weather.value().wind }} km/h, measured at {{ weather.value().measuredAt | date: 'mediumTime' }}
+  }
+</p>
+<button type="button" (click)="weather.reload()">Measure again</button>

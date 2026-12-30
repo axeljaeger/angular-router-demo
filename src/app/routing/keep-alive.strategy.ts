@@ -6,7 +6,6 @@ import {
   type Route,
 } from '@angular/router';
 
-// #region keep-alive
 /** Keeps the component of every route marked with data.keepAlive. */
 @Service()
 export class KeepAliveStrategy extends BaseRouteReuseStrategy {
@@ -34,4 +33,3 @@ export class KeepAliveStrategy extends BaseRouteReuseStrategy {
     return [...this.handles.values()];
   }
 }
-// #endregion keep-alive

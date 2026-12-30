@@ -1,0 +1,4 @@
+@if (hut(); as hut) {
+  <app-hut-facts [hut]="hut" />
+  <a class="button" [routerLink]="['/panel/huts', { outlets: { aside: null } }]" i18n="@@panel.close">Close panel</a>
+}

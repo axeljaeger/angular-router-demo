@@ -6,8 +6,7 @@ export interface Failure {
   message: string;
 }
 
-// #region failed-navigation
-/** Remembers the last failed navigation. The shell shows it as a banner. */
+/** Remembers the last failed navigation. The shell shows it. */
 @Service()
 export class FailedNavigation {
   readonly current = signal<Failure | null>(null);
@@ -16,4 +15,3 @@ export class FailedNavigation {
     this.current.set({ url, message: error instanceof Error ? error.message : String(error) });
   }
 }
-// #endregion failed-navigation

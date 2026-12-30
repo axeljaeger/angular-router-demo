@@ -1,0 +1,9 @@
+@if (loaded().get(path()); as load) {
+  @if (load.background) {
+    <ng-container i18n="@@lazy.background">loaded in the background</ng-container>
+  } @else {
+    <ng-container i18n="@@lazy.onClick">loaded on click</ng-container>
+  }
+} @else {
+  <ng-container i18n="@@lazy.notLoaded">not loaded yet</ng-container>
+}

@@ -1,0 +1,13 @@
+<label class="field">
+  <span i18n="@@unsaved.label">Your entry in the guest book</span>
+  <textarea rows="3" (input)="text.set(box.value)" #box></textarea>
+</label>
+<a class="button" routerLink="../view" i18n="@@unsaved.leave">Enjoy the view instead</a>
+
+<dialog #dialog (close)="answer(dialog.returnValue)">
+  <form method="dialog">
+    <p i18n="@@unsaved.question">Your entry is not saved. Leave anyway?</p>
+    <button value="stay" class="primary" i18n="@@unsaved.stay">Keep writing</button>
+    <button value="leave" i18n="@@unsaved.discard">Discard entry</button>
+  </form>
+</dialog>

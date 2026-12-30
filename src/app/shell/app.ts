@@ -18,7 +18,9 @@ export class App {
   protected readonly groups = LESSON_GROUPS;
 
   // #region progress
-  protected readonly navigating = computed(() => this.router.currentNavigation() !== null);
+  protected readonly navigating = computed(
+    () => this.router.currentNavigation() !== null,
+  );
   // #endregion progress
 
   /** The same page in the other languages. A plain link, because the app has to restart. */

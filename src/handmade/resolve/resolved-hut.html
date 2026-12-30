@@ -1,0 +1,8 @@
+@if (hut.isLoading()) {
+  <p>Loading …</p>
+} @else if (hut.error()) {
+  <p role="alert">This hut could not be loaded.</p>
+} @else if (hut.hasValue()) {
+  <app-hut-facts [hut]="hut.value()" />
+  <button type="button" (click)="hut.reload()">Load again</button>
+}

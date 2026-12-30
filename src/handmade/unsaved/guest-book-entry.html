@@ -1,0 +1,13 @@
+<label class="field">
+  <span>Your entry in the guest book</span>
+  <textarea rows="3" (input)="text.set(box.value)" #box></textarea>
+</label>
+<button type="button" (click)="leaveTo('/unsaved/view')">Enjoy the view instead</button>
+
+<dialog #dialog (close)="answer(dialog.returnValue)">
+  <form method="dialog">
+    <p>Your entry is not saved. Leave anyway?</p>
+    <button value="stay" class="primary">Keep writing</button>
+    <button value="leave">Discard entry</button>
+  </form>
+</dialog>

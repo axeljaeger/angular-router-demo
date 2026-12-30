@@ -1,0 +1,7 @@
+<h4>{{ hut.name }}</h4>
+<nav class="tabs">
+  <a routerLink="way" routerLinkActive="active" ariaCurrentWhenActive="page" scroll="manual" i18n="@@tabs.way">Way up</a>
+  <a routerLink="beds" routerLinkActive="active" ariaCurrentWhenActive="page" scroll="manual" i18n="@@tabs.beds">Beds</a>
+  <a routerLink="kitchen" routerLinkActive="active" ariaCurrentWhenActive="page" scroll="manual" i18n="@@tabs.kitchen">Kitchen</a>
+</nav>
+<router-outlet [routerOutletData]="hut" />

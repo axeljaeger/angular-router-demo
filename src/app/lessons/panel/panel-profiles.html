@@ -1,0 +1,7 @@
+<ul class="profiles">
+  @for (hut of huts; track hut.id) {
+    <li>
+      <a [routerLink]="['/panel/huts', { outlets: { aside: ['hut', hut.id] } }]">{{ hut.name }}<app-hut-profile [hut]="hut" /></a>
+    </li>
+  }
+</ul>

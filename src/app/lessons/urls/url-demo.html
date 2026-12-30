@@ -1,0 +1,6 @@
+<nav class="picks">
+  <a routerLink="47.3,11.1" i18n="@@urls.coordinates">Coordinates</a>
+  <a routerLink="hut.php" [queryParams]="{ id: 'silberkar' }" i18n="@@urls.legacy">Link from the old website</a>
+  <a routerLink="hut.php" [queryParams]="{ id: 'gone' }" i18n="@@urls.legacyGone">Old link to a closed hut</a>
+</nav>
+<router-outlet />

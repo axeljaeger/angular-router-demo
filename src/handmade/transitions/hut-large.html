@@ -1,0 +1,6 @@
+<app-hut-facts class="large" [hut]="hut()" [style.view-transition-name]="'hut-' + hut().id" />
+<div class="picks">
+  <button type="button" (click)="animated.go('/transitions/' + previous().id, 'previous')">Previous hut</button>
+  <button type="button" (click)="animated.go('/transitions')">All huts</button>
+  <button type="button" (click)="animated.go('/transitions/' + next().id, 'next')">Next hut</button>
+</div>

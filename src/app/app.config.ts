@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
     // #region provide-router
     provideRouter(
       routes,
-      // Params, query params, data and resolved values arrive as inputs.
+      // Params, query params and data arrive as inputs.
       withComponentInputBinding(),
       // Back restores the scroll position, #fragments are scrolled to.
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),

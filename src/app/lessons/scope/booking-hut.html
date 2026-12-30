@@ -1,0 +1,5 @@
+<div class="picks">
+  @for (hut of huts; track hut.id) {
+    <button type="button" [attr.aria-pressed]="hut === booking.hut()" (click)="booking.hut.set(hut)">{{ hut.name }}</button>
+  }
+</div>

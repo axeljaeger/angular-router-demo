@@ -1,0 +1,9 @@
+<app-hut-facts [hut]="hut()" />
+<p data-testid="weather">
+  @if (weather().isLoading()) {
+    <ng-container i18n="@@resources.loading">Asking the weather station …</ng-container>
+  } @else if (weather().hasValue()) {
+    <ng-container i18n="@@resources.weather">{{ weather().value().celsius }} °C, wind {{ weather().value().wind }} km/h, measured at {{ weather().value().measuredAt | date: 'mediumTime' }}</ng-container>
+  }
+</p>
+<button type="button" (click)="weather().reload()" i18n="@@resources.reload">Measure again</button>

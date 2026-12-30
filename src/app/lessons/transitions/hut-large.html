@@ -1,0 +1,6 @@
+<app-hut-facts class="large" [hut]="hut()" [style.view-transition-name]="'hut-' + hut().id" />
+<nav class="picks">
+  <a [routerLink]="['..', previous().id]" info="previous" i18n="@@transitions.previous">Previous hut</a>
+  <a routerLink=".." i18n="@@transitions.all">All huts</a>
+  <a [routerLink]="['..', next().id]" info="next" i18n="@@transitions.next">Next hut</a>
+</nav>

@@ -1,0 +1,11 @@
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="[]" [fragment]="hut.id">{{ hut.name }}</a>
+  }
+</nav>
+@for (hut of huts; track hut.id) {
+  <section class="stage" [id]="hut.id" tabindex="-1">
+    <app-hut-facts [hut]="hut" />
+    <a class="button" routerLink="../rest" i18n="@@scroll.rest">Take a break here</a>
+  </section>
+}

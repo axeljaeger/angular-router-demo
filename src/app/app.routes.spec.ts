@@ -5,7 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { appConfig } from './app.config';
 import { HutService } from './huts/hut-service';
 import { findHut } from './huts/huts';
-import { Session } from './lessons/access';
+import { Session } from './lessons/access/session';
 import { FailedNavigation } from './routing/failed-navigation';
 
 describe('routes', () => {
@@ -13,6 +13,13 @@ describe('routes', () => {
   beforeEach(() => {
     // The providers of the real app, not a copy of them.
     TestBed.configureTestingModule({ providers: appConfig.providers });
+  });
+
+  it('binds params and query params to inputs', async () => {
+    const harness = await RouterTestingHarness.create('/inputs/nebelstein?unit=ft');
+    expect(harness.routeNativeElement?.textContent).toContain('6,037 ft');
+    await harness.navigateByUrl('/inputs/nebelstein');
+    expect(harness.routeNativeElement?.textContent).toContain('1,840 m');
   });
 
   it('sends visitors to the login and brings them back afterwards', async () => {
@@ -49,13 +56,6 @@ describe('routes', () => {
     const harness = await RouterTestingHarness.create(requested);
     expect(TestBed.inject(Router).url).toBe(expected);
     expect(harness.routeNativeElement?.textContent).toContain(text);
-  });
-
-  it('binds params and query params to inputs', async () => {
-    const harness = await RouterTestingHarness.create('/inputs/nebelstein?unit=ft');
-    expect(harness.routeNativeElement?.textContent).toContain('6,037 ft');
-    await harness.navigateByUrl('/inputs/nebelstein');
-    expect(harness.routeNativeElement?.textContent).toContain('1,840 m');
   });
 
   it('computes the title from the params', async () => {

@@ -1,0 +1,13 @@
+<p>
+  @if (session.role() === 'warden') {
+    <ng-container i18n="@@access.warden">You are signed in as warden.</ng-container>
+    <button type="button" (click)="signOut()" i18n="@@access.signOut">Sign out</button>
+  } @else {
+    <ng-container i18n="@@access.visitor">You are a visitor.</ng-container>
+  }
+</p>
+<nav class="picks">
+  <a routerLink="cash-book" i18n="@@access.cashBook">Cash book (wardens only)</a>
+  <a routerLink="desk" i18n="@@access.desk">Front desk (everyone)</a>
+</nav>
+<router-outlet />

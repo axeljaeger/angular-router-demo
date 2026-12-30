@@ -1,0 +1,10 @@
+<ul class="profiles">
+  @for (hut of huts; track hut.id) {
+    <li>
+      <a [routerLink]="hut.id">
+        {{ hut.name }}
+        <app-hut-profile [hut]="hut" [style.view-transition-name]="'hut-' + hut.id" />
+      </a>
+    </li>
+  }
+</ul>
