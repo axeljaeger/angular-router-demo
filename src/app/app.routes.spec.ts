@@ -1,0 +1,93 @@
+import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { appConfig } from './app.config';
+import { HutService } from './huts/hut-service';
+import { findHut } from './huts/huts';
+import { Session } from './lessons/access';
+import { FailedNavigation } from './routing/failed-navigation';
+
+describe('routes', () => {
+  // #region harness
+  beforeEach(() => {
+    // The providers of the real app, not a copy of them.
+    TestBed.configureTestingModule({ providers: appConfig.providers });
+  });
+
+  it('sends visitors to the login and brings them back afterwards', async () => {
+    const harness = await RouterTestingHarness.create('/access/cash-book');
+    const router = TestBed.inject(Router);
+    expect(router.url).toBe('/access/login?returnTo=%2Faccess%2Fcash-book');
+
+    TestBed.inject(Session).role.set('warden');
+    await harness.navigateByUrl('/access/cash-book');
+    expect(router.url).toBe('/access/cash-book');
+    expect(harness.routeNativeElement?.textContent).toContain('Cash book');
+  });
+  // #endregion harness
+
+  it('picks a route by role although the path is the same', async () => {
+    const harness = await RouterTestingHarness.create('/access/desk');
+    expect(harness.routeNativeElement?.textContent).toContain('visitor view');
+
+    TestBed.inject(Session).role.set('warden');
+    await TestBed.inject(Router).navigateByUrl('/access/desk', { onSameUrlNavigation: 'reload' });
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.textContent).toContain('warden view');
+  });
+
+  it.each([
+    ['/urls/47.44,10.87', '/urls/47.44,10.87', 'Gamsegg'],
+    ['/urls/hut.php?id=silberkar', '/urls/hut/silberkar', 'Silberkar'],
+    ['/urls/hut.php?id=gone', '/urls', 'Pick a link'],
+    ['/errors/hut/atlantis', '/errors/hut/atlantis', 'We do not know this hut'],
+    ['/errors/hut/gamsegg', '/errors/hut/gamsegg', 'Gamsegg'],
+    ['/inputs', '/inputs/nebelstein', 'Nebelstein'],
+    ['/nowhere/at/all', '/nowhere/at/all', 'No path leads here'],
+  ])('resolves %s to %s', async (requested, expected, text) => {
+    const harness = await RouterTestingHarness.create(requested);
+    expect(TestBed.inject(Router).url).toBe(expected);
+    expect(harness.routeNativeElement?.textContent).toContain(text);
+  });
+
+  it('binds params and query params to inputs', async () => {
+    const harness = await RouterTestingHarness.create('/inputs/nebelstein?unit=ft');
+    expect(harness.routeNativeElement?.textContent).toContain('6,037 ft');
+    await harness.navigateByUrl('/inputs/nebelstein');
+    expect(harness.routeNativeElement?.textContent).toContain('1,840 m');
+  });
+
+  it('computes the title from the params', async () => {
+    const harness = await RouterTestingHarness.create('/titles/hut/karwinkel');
+    expect(TestBed.inject(Title).getTitle()).toBe('Karwinkel · Waypost');
+    await harness.navigateByUrl('/titles/hut/karwinkel/arrival');
+    expect(TestBed.inject(Title).getTitle()).toBe('Arrival · Waypost');
+    const crumbs = harness.routeNativeElement!.querySelectorAll('.breadcrumbs a');
+    expect([...crumbs].map((crumb) => crumb.textContent)).toEqual([
+      'Set page titles and breadcrumbs',
+      'Karwinkel',
+      'Arrival',
+    ]);
+  });
+
+  it('reports a failed resolver and stays on the page', async () => {
+    const load = vi.fn(async (id: string) => {
+      const hut = findHut(id);
+      if (!hut) throw new Error('gone');
+      return hut;
+    });
+    TestBed.overrideProvider(HutService, { useValue: { load } });
+    const harness = await RouterTestingHarness.create('/resolve/gamsegg');
+    await harness.navigateByUrl('/resolve/avalanche');
+    expect(TestBed.inject(Router).url).toBe('/resolve/gamsegg');
+    expect(TestBed.inject(FailedNavigation).current()).toEqual({ url: '/resolve/avalanche', message: 'gone' });
+  });
+
+  it('shows the error component of the route, or the default one', async () => {
+    const harness = await RouterTestingHarness.create('/errors/lift');
+    expect(harness.routeNativeElement?.textContent).toContain('The lift is out of order');
+    await harness.navigateByUrl('/errors/lift-default');
+    expect(harness.routeNativeElement?.textContent).toContain('This page crashed');
+  });
+});

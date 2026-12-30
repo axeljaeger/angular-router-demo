@@ -1,0 +1,7 @@
+# Native helpers of the Angular build. All ship prebuilt binaries, so none of
+# their install scripts has to run.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false

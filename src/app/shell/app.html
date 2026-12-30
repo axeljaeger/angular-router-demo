@@ -1,0 +1,37 @@
+<!-- #region progress -->
+@if (navigating()) {
+  <div class="progress" role="progressbar" i18n-aria-label="@@shell.loading" aria-label="Loading"></div>
+}
+<!-- #endregion progress -->
+<header class="top">
+  <a class="brand" routerLink="/" i18n="@@site.name">Waypost</a>
+  <p i18n="@@shell.tagline">What the Angular Router already does for you</p>
+  <nav class="locales" aria-label="Language" i18n-aria-label="@@shell.language">
+    @for (entry of locales(); track entry.code) {
+      <a [href]="entry.href" [attr.lang]="entry.code" [attr.aria-current]="entry.code === locale ? 'true' : null">{{ entry.name }}</a>
+    }
+  </nav>
+</header>
+
+@if (failed.current(); as failure) {
+  <div class="failure" role="alert">
+    <p><strong i18n="@@shell.failed">Navigation failed, you stay where you are.</strong> {{ failure.message }}</p>
+    <button type="button" (click)="failed.current.set(null)" i18n="@@shell.dismiss">Dismiss</button>
+  </div>
+}
+
+<div class="layout">
+  <nav class="lessons" aria-label="Chapters" i18n-aria-label="@@shell.chapters">
+    @for (group of groups; track group.title) {
+      <h2>{{ group.title }}</h2>
+      <ul>
+        @for (lesson of group.lessons; track lesson.id) {
+          <li><a [routerLink]="['/', lesson.id]" routerLinkActive="active" ariaCurrentWhenActive="page">{{ lesson.short }}</a></li>
+        }
+      </ul>
+    }
+  </nav>
+  <main>
+    <router-outlet />
+  </main>
+</div>

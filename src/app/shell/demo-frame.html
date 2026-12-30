@@ -1,0 +1,38 @@
+<div class="frame">
+  <div class="frame-bar">
+    <button type="button" class="icon" (click)="location.back()" aria-label="Back" i18n-aria-label="@@frame.back">←</button>
+    <button type="button" class="icon" (click)="location.forward()" aria-label="Forward" i18n-aria-label="@@frame.forward">→</button>
+    <p class="address">
+      <span class="tab-title">{{ page().title }}</span>
+      <code data-testid="url">{{ page().url }}</code>
+    </p>
+  </div>
+  <div class="frame-body"><ng-content /></div>
+</div>
+<details class="trace">
+  <summary i18n="@@frame.trace">What the router reports</summary>
+  <ol data-testid="trace">
+    @for (navigation of navigations(); track navigation.id) {
+      <li [attr.data-outcome]="navigation.outcome">
+        <p>
+          <code>{{ navigation.url }}</code>
+          <span class="outcome">
+            @switch (navigation.outcome) {
+              @case ('running') { <ng-container i18n="@@trace.running">running</ng-container> }
+              @case ('done') { <ng-container i18n="@@trace.done">finished</ng-container> }
+              @case ('cancelled') { <ng-container i18n="@@trace.cancelled">cancelled</ng-container> }
+              @case ('failed') { <ng-container i18n="@@trace.failed">failed</ng-container> }
+              @case ('skipped') { <ng-container i18n="@@trace.skipped">skipped</ng-container> }
+            }
+            @if (navigation.reason) { ({{ navigation.reason }}) }
+          </span>
+        </p>
+        <p class="steps">
+          @for (step of navigation.steps; track $index) {
+            <span>{{ step.name }} <small>{{ step.ms }} ms</small></span>
+          }
+        </p>
+      </li>
+    }
+  </ol>
+</details>
