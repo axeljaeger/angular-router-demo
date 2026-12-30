@@ -1,0 +1,13 @@
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="[]" [queryParams]="{ stage: toParam([...stage(), hut.id]) }">{{ hut.name }}</a>
+  }
+  <a [routerLink]="[]">Start over</a>
+</nav>
+<ol>
+  @for (id of stage(); track $index) {
+    <li>{{ find(id)?.name }}</li>
+  } @empty {
+    <li>Pick the first stage of your tour.</li>
+  }
+</ol>

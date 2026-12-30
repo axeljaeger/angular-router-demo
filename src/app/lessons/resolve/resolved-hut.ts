@@ -1,18 +1,19 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { HutFacts } from '../../huts/hut-facts';
 import type { Hut } from '../../huts/huts';
 
 @Component({
   selector: 'app-resolved-hut',
-  imports: [DatePipe, HutFacts],
+  imports: [DatePipe, DecimalPipe, HutFacts, RouterLink],
   templateUrl: './resolved-hut.html',
 })
 export class ResolvedHut {
-  // Never undefined: the component exists only once the data is there.
+  // Never undefined: without data there is no component.
   readonly hut = input.required<Hut>();
   readonly loadedAt = input.required<Date>();
+  readonly unit = input<string>();
 
   private readonly router = inject(Router);
 

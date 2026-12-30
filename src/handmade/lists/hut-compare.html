@@ -1,0 +1,16 @@
+<nav class="picks">
+  @for (hut of all; track hut.id) {
+    <a [routerLink]="[]" [queryParams]="{ huts: toggled(hut.id) }" [attr.aria-current]="ids().includes(hut.id) || null">{{ hut.name }}</a>
+  }
+</nav>
+<p>
+  <ng-container>Value from the URL:</ng-container>
+  <code data-testid="value">{{ (huts() | json) ?? 'undefined' }}</code>
+</p>
+<div class="split">
+  @for (id of ids(); track id) {
+    @if (find(id); as hut) {
+      <app-hut-facts [hut]="hut" />
+    }
+  }
+</div>

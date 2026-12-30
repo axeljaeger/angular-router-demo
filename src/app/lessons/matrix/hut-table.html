@@ -1,0 +1,14 @@
+<nav class="picks">
+  <a [routerLink]="['/matrix/huts', { ...options(), sort: 'name' }]" i18n="@@matrix.byName">By name</a>
+  <a [routerLink]="['/matrix/huts', { ...options(), sort: 'altitude' }]" i18n="@@matrix.byAltitude">Highest first</a>
+  <a [routerLink]="['/matrix/huts', { ...options(), beds: 0 }]" i18n="@@matrix.allSizes">Any size</a>
+  <a [routerLink]="['/matrix/huts', { ...options(), beds: 30 }]" i18n="@@matrix.large">At least 30 beds</a>
+</nav>
+<ul class="rows">
+  @for (hut of huts(); track hut.id) {
+    <li>
+      <a [routerLink]="hut.id">{{ hut.name }}</a>
+      <span i18n="@@matrix.row">{{ hut.altitude | number }} m, {{ hut.beds }} beds</span>
+    </li>
+  }
+</ul>

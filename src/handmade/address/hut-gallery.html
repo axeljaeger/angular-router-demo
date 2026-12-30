@@ -1,0 +1,7 @@
+<div class="picks">
+  @for (hut of huts; track hut.id) {
+    <button type="button" (click)="masked.go('/address/preview/' + hut.id, '/address/hut/' + hut.id)">{{ hut.name }}</button>
+  }
+  <a routerLink="/address/summit">Summit (closed)</a>
+</div>
+<router-outlet />

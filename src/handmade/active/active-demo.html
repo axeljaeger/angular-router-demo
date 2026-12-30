@@ -1,0 +1,15 @@
+<nav class="picks">
+  <a routerLink="huts">Huts</a>
+  <a routerLink="huts-for-sale">Huts for sale</a>
+</nav>
+@if (inHuts()) {
+  <nav class="picks">
+    @for (hut of huts; track hut.id) {
+      <a [routerLink]="['huts', hut.id]">{{ hut.name }}</a>
+    }
+  </nav>
+}
+@if (onOverview()) {
+  <p>Pick a hut from the submenu.</p>
+}
+<router-outlet />

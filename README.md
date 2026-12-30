@@ -1,6 +1,6 @@
 # Waypost: what the Angular Router already does for you
 
-A demo app for the native features of the Angular Router. Each of the 17 chapters takes something teams tend to build themselves, shows careful hand-written code with current Angular, runs the native solution live and shows its source.
+A demo app for the native features of the Angular Router. Each of the 24 chapters takes something teams tend to build themselves, shows careful hand-written code with current Angular, runs the native solution live and shows its source.
 
 The app speaks English and German.
 
@@ -21,17 +21,24 @@ Open http://localhost:4200. There is no backend. A service with an artificial de
 | --- | --- | --- |
 | Params as inputs | subscribing to `paramMap` | `withComponentInputBinding` |
 | Filters | filter service with local storage | query params, `queryParamsHandling`, `replaceUrl` |
-| Tabs | signal and `@switch` | child routes, `RouterLinkActive`, `routerOutletData` |
+| Lists | `join(',')` and `split(',')` | repeated query params |
+| Objects | `JSON.stringify()` into a query param | matrix params |
+| URL format | converting params in every component | `UrlSerializer` |
+| Tabs | signal and `@switch` | child routes, inherited params, `RouterLinkActive`, `routerOutletData` |
 | Side panel | panel service with `open()` and `close()` | named outlets |
 | Special URLs | catch-all page with a regular expression | `UrlMatcher`, `redirectTo` as a function |
+| Different address | `Location.go()` after the navigation | `browserUrl` |
 | Access | login check in every page | `canActivate`, `canMatch`, `RedirectCommand` |
 | Unsaved input | a check on every link | `canDeactivate`, `canceledNavigationResolution` |
-| Load first | loading and error states in every page | `resolve`, `withNavigationErrorHandler`, `currentNavigation` |
+| Handing over data | service that carries values | `state` |
+| Load first | loading and error states in every page | `resolve`, `runGuardsAndResolvers`, `withNavigationErrorHandler` |
 | Load alongside (preview) | all requests in the page | `withRouterResources`, `nonBlocking` |
 | Error pages (preview) | global `ErrorHandler` and an error page | `errorComponent`, `withErrorBoundaries`, wildcard route |
-| Lazy loading | `import()` and `NgComponentOutlet` | `loadComponent`, `loadChildren`, `PreloadingStrategy` |
+| Lazy loading | `import()` and `NgComponentOutlet` | `loadComponent`, `loadChildren`, `PreloadingStrategy`, `resetConfig()` |
 | Wizards | root service with `reset()` | route `providers`, `withAutoCleanupInjectors` |
 | Keep pages alive | hidden pages in the DOM | `RouteReuseStrategy` |
+| Where am I? | `router.url.startsWith()` | `isActive()` |
+| Progress and visits | loading service | `currentNavigation`, router events |
 | Transitions | calling `startViewTransition()` | `withViewTransitions`, `info` |
 | Scrolling | remembering scroll positions | `withInMemoryScrolling` |
 | Titles and breadcrumbs | `setTitle()` in every page | `title`, `TitleStrategy` |

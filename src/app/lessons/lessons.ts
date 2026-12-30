@@ -1,17 +1,24 @@
 export type LessonId =
   | 'inputs'
   | 'filters'
+  | 'lists'
+  | 'matrix'
+  | 'format'
   | 'tabs'
   | 'panel'
   | 'urls'
+  | 'address'
   | 'access'
   | 'unsaved'
+  | 'state'
   | 'resolve'
   | 'resources'
   | 'errors'
   | 'lazy'
   | 'scope'
   | 'reuse'
+  | 'active'
+  | 'progress'
   | 'transitions'
   | 'scroll'
   | 'titles'
@@ -59,13 +66,47 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         apis: ['QueryParamsHandling', 'Router', 'RouterLink'],
       },
       {
+        id: 'lists',
+        short: $localize`:@@lists.short:Lists`,
+        title: $localize`:@@lists.title:Keep a list in the URL`,
+        insteadOf: $localize`:@@lists.insteadOf:join(',') and split(',')`,
+        byHand: $localize`:@@lists.byHand:The list becomes one text with commas and is taken apart again. That works until a value contains a comma itself.`,
+        native: $localize`:@@lists.native:An array in queryParams becomes one param per value: hut=a&hut=b. Special characters are escaped, and an empty array removes the param.`,
+        tryIt: $localize`:@@lists.try:Select a single hut and look at the value from the URL. Then reload the browser tab: the array has turned into a plain string.`,
+        limits: $localize`:@@lists.limits:A URL cannot tell a single value from a list with one entry. After a link inside the app the input still gets the array, but after a reload or from a shared link it gets a string. Handle both, as shown here, or use queryParamMap.getAll(), which always returns an array.`,
+        apis: ['Params', 'ParamMap', 'RouterLink'],
+      },
+      {
+        id: 'matrix',
+        short: $localize`:@@matrix.short:Objects`,
+        title: $localize`:@@matrix.title:Keep an object in the URL`,
+        insteadOf: $localize`:@@matrix.insteadOf:JSON.stringify() into a query param`,
+        byHand: $localize`:@@matrix.byHand:The options are packed into one query param as JSON. The address is hard to read, broken JSON has to be caught, and every link on the way has to pass the param on.`,
+        native: $localize`:@@matrix.native:An object after a path segment becomes its matrix params: huts;sort=altitude;beds=30. They belong to this segment, so relative links to a hut and back keep them.`,
+        tryIt: $localize`:@@matrix.try:Sort and filter, open a hut and go back to the list. Watch where the options are in the address.`,
+        limits: $localize`:@@matrix.limits:The object has to be flat, and every value arrives as text. An array would become one text with commas, so lists belong in repeated query params.`,
+        apis: ['Params', 'UrlSegment', 'RouterLink'],
+      },
+      {
+        id: 'format',
+        short: $localize`:@@format.short:URL format`,
+        title: $localize`:@@format.title:Give the URL your own format`,
+        insteadOf: $localize`:@@format.insteadOf:convert params in every component`,
+        byHand: $localize`:@@format.byHand:Two small helpers turn the list into text and back. Every link and every page has to use them, and whoever forgets one gets the raw text.`,
+        native: $localize`:@@format.native:A UrlSerializer translates between address and router in one place. Links pass arrays and pages get arrays, as if the format were built in.`,
+        tryIt: $localize`:@@format.try:Pick several stages and watch the address. Then edit it in your browser.`,
+        limits: $localize`:@@format.limits:There is one serializer for the whole app. This one only touches params it knows by name, and their values must not contain commas. As in the chapter about lists, a single value arrives as a string.`,
+        apis: ['UrlSerializer', 'DefaultUrlSerializer', 'UrlTree'],
+      },
+      {
         id: 'tabs',
         short: $localize`:@@tabs.short:Tabs`,
         title: $localize`:@@tabs.title:Build tabs`,
         insteadOf: $localize`:@@tabs.insteadOf:tab signal and a @switch`,
         byHand: $localize`:@@tabs.byHand:A signal stores the active tab, the template compares it for every tab, and a reload jumps back to the first one.`,
-        native: $localize`:@@tabs.native:Tabs are child routes. RouterLinkActive marks the link, also for screen readers, and the outlet hands data to the tab.`,
+        native: $localize`:@@tabs.native:Tabs are child routes. RouterLinkActive marks the link, also for screen readers. A tab gets the params of its parent route as inputs, and other data through the outlet.`,
         tryIt: $localize`:@@tabs.try:Switch tabs, then use the arrows in the frame to go back.`,
+        limits: $localize`:@@tabs.limits:Until Angular 21, a tab only got the params of its parent route with paramsInheritanceStrategy: 'always'. Since version 22 this is the default.`,
         apis: ['RouterLinkActive', 'ROUTER_OUTLET_DATA', 'Route.children'],
       },
       {
@@ -87,6 +128,17 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         native: $localize`:@@urls.native:A matcher decides whether a route fits and hands over params. A redirect can be a function and see the query params.`,
         tryIt: $localize`:@@urls.try:Follow the three links and compare the address with the link target in the router report below.`,
         apis: ['UrlMatcher', 'RedirectFunction', 'Route.redirectTo'],
+      },
+      {
+        id: 'address',
+        short: $localize`:@@address.short:Different address`,
+        title: $localize`:@@address.title:Show a different address than the loaded page`,
+        insteadOf: $localize`:@@address.insteadOf:Location.go() after the navigation`,
+        byHand: $localize`:@@address.byHand:The navigation hides its address and a second call sets the desired one. The router does not know this history entry, so back opens another page than before.`,
+        native: $localize`:@@address.native:browserUrl separates what is loaded from what the address bar shows. It works on links and in redirects of guards, and back leads to the right page again.`,
+        tryIt: $localize`:@@address.try:Open a preview, then copy the address into a new tab: there it is the full page. After that try the closed summit.`,
+        limits: $localize`:@@address.limits:The router does not check whether address and page belong together. The shown address needs a route that others can open.`,
+        apis: ['NavigationBehaviorOptions', 'RedirectCommand', 'RouterLink'],
       },
     ],
   },
@@ -115,6 +167,17 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         limits: $localize`:@@unsaved.limits:Closing or reloading the tab bypasses the router. That still needs the browser's beforeunload event.`,
         apis: ['CanDeactivateFn', 'RouterConfigOptions'],
       },
+      {
+        id: 'state',
+        short: $localize`:@@state.short:Handing over data`,
+        title: $localize`:@@state.title:Hand data to the next page`,
+        insteadOf: $localize`:@@state.insteadOf:service that carries values to the next page`,
+        byHand: $localize`:@@state.byHand:A global service keeps the last value. After a reload it is empty, and going back shows the latest value instead of the one from back then.`,
+        native: $localize`:@@state.native:state on the link belongs to the history entry. It survives a reload, and back and forward bring the matching value.`,
+        tryIt: $localize`:@@state.try:Reserve one hut, go back and reserve another. Then step back and forward, and reload the browser tab.`,
+        limits: $localize`:@@state.limits:The state is not part of the address. A shared link does not have it, so the page needs an answer for that. It can hold data, but no functions.`,
+        apis: ['NavigationBehaviorOptions', 'RouterLink'],
+      },
     ],
   },
   {
@@ -126,8 +189,8 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         title: $localize`:@@resolve.title:Load data before the page`,
         insteadOf: $localize`:@@resolve.insteadOf:loading and error states in every page`,
         byHand: $localize`:@@resolve.byHand:resource() takes care of loading and late answers. But each page still starts empty and brings its own loading and error states.`,
-        native: $localize`:@@resolve.native:A resolver loads during the navigation. Outdated navigations are cancelled, errors go to one central handler, and one signal drives the progress bar.`,
-        tryIt: $localize`:@@resolve.try:Click two huts in quick succession, then the one that fails. Watch the yellow bar at the top edge.`,
+        native: $localize`:@@resolve.native:A resolver loads during the navigation. Outdated navigations are cancelled, and errors go to one central handler. The route says which changes need new data.`,
+        tryIt: $localize`:@@resolve.try:Click two huts in quick succession, then the one that fails. Switch the unit: the time of loading stays the same.`,
         apis: ['ResolveFn', 'withNavigationErrorHandler', 'Router', 'RunGuardsAndResolvers'],
       },
       {
@@ -163,8 +226,9 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
         title: $localize`:@@lazy.title:Load code when it is needed`,
         insteadOf: $localize`:@@lazy.insteadOf:import() and NgComponentOutlet`,
         byHand: $localize`:@@lazy.byHand:The component imports the pages itself, ignores outdated clicks and starts the preloading. The URL does not know which page is open.`,
-        native: $localize`:@@lazy.native:One line per route. A preloading strategy decides what is fetched in the background after a navigation.`,
-        tryIt: $localize`:@@lazy.try:The first page is loaded before you click. The second one waits for you.`,
+        native: $localize`:@@lazy.native:One line per route. A preloading strategy decides what is fetched in the background after a navigation. resetConfig() adds routes that were unknown at build time.`,
+        tryIt: $localize`:@@lazy.try:The first page is loaded before you click. The second one waits for you. The plugin adds a third one.`,
+        limits: $localize`:@@lazy.limits:Routes from resetConfig() are gone after a reload. Real plugins have to be registered before the first navigation. To show or hide known pages, canMatch is enough.`,
         apis: ['Route.loadComponent', 'Route.loadChildren', 'PreloadingStrategy', 'withPreloading'],
       },
       {
@@ -194,6 +258,26 @@ export const LESSON_GROUPS: { title: string; lessons: Lesson[] }[] = [
   {
     title: $localize`:@@group.around:Around the page`,
     lessons: [
+      {
+        id: 'active',
+        short: $localize`:@@active.short:Where am I?`,
+        title: $localize`:@@active.title:Know which part of the app is open`,
+        insteadOf: $localize`:@@active.insteadOf:router.url.startsWith()`,
+        byHand: $localize`:@@active.byHand:The code compares texts. That also matches addresses that merely start the same, and an exact comparison breaks with the first query param.`,
+        native: $localize`:@@active.native:isActive() returns a signal and compares path segments. Options say whether subpages, query params, matrix params and the fragment count.`,
+        tryIt: $localize`:@@active.try:Open a hut, then the huts for sale. The submenu knows the difference.`,
+        apis: ['isActive', 'IsActiveMatchOptions'],
+      },
+      {
+        id: 'progress',
+        short: $localize`:@@progress.short:Progress and visits`,
+        title: $localize`:@@progress.title:Show progress and count page views`,
+        insteadOf: $localize`:@@progress.insteadOf:loading service and a call in every page`,
+        byHand: $localize`:@@progress.byHand:Every page reports its requests and its visit. A forgotten call goes unnoticed, and pages that were left while loading are counted as well.`,
+        native: $localize`:@@progress.native:The router knows both. currentNavigation is a signal that is set while a navigation runs, and NavigationEnd only comes for pages that were reached.`,
+        tryIt: $localize`:@@progress.try:Click two huts in quick succession. Only the second one is counted. The yellow bar at the top edge uses the same signal.`,
+        apis: ['Router', 'Navigation', 'NavigationEnd'],
+      },
       {
         id: 'transitions',
         short: $localize`:@@transitions.short:Transitions`,

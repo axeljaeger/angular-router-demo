@@ -1,5 +1,12 @@
 <app-hut-facts [hut]="hut()" />
 <p>
+  <ng-container i18n="@@resolve.altitude">Altitude: {{ hut().altitude * (unit() === 'ft' ? 3.281 : 1) | number: '1.0-0' }} {{ unit() ?? 'm' }}</ng-container>
+</p>
+<nav class="picks">
+  <a [routerLink]="[]" [queryParams]="{ unit: 'm' }" i18n="@@inputs.metres">Metres</a>
+  <a [routerLink]="[]" [queryParams]="{ unit: 'ft' }" i18n="@@inputs.feet">Feet</a>
+</nav>
+<p data-testid="loaded">
   <ng-container i18n="@@resolve.loadedAt">Loaded at {{ loadedAt() | date: 'mediumTime' }}</ng-container>
   <button type="button" (click)="reload()" i18n="@@resolve.reload">Load again</button>
 </p>

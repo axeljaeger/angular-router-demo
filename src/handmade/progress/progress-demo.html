@@ -1,0 +1,18 @@
+<nav class="picks">
+  @for (hut of huts; track hut.id) {
+    <a [routerLink]="hut.id">{{ hut.name }}</a>
+  }
+</nav>
+<p>
+  @if (activity.busy()) {
+    <ng-container>On the way …</ng-container>
+  } @else {
+    <ng-container>Arrived.</ng-container>
+  }
+</p>
+<ul class="rows">
+  @for (view of activity.counts() | keyvalue; track view.key) {
+    <li><code>{{ view.key }}</code> <span>{{ view.value }}</span></li>
+  }
+</ul>
+<router-outlet />

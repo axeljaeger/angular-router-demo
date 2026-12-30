@@ -12,7 +12,7 @@ test('every chapter opens without an error, in both languages', async ({ page })
   for (const [locale, name] of [['en', 'Waypost'], ['de', 'Wegweiser']] as const) {
     await page.goto(`/${locale}`);
     const links = page.locator('nav.lessons a');
-    await expect(links).toHaveCount(17);
+    await expect(links).toHaveCount(24);
     for (const link of await links.all()) {
       await link.click();
       await expect(link).toHaveAttribute('aria-current', 'page');
@@ -43,6 +43,21 @@ test('filters survive a reload and add no history entries', async ({ page }) => 
   await expect(url(page)).toHaveText('/filters');
 });
 
+test('a list with one entry is an array until the page is reloaded', async ({ page }) => {
+  await page.goto('/en/lists');
+  const value = page.getByTestId('value');
+  await page.getByRole('link', { name: 'Gamsegg' }).click();
+  await expect(url(page)).toHaveText('/lists?hut=gamsegg');
+  await expect(value).toHaveText('[ "gamsegg" ]');
+  await page.reload();
+  await expect(value).toHaveText('"gamsegg"');
+  await page.getByRole('link', { name: 'Silberkar' }).click();
+  await expect(url(page)).toHaveText('/lists?hut=gamsegg&hut=silberkar');
+  await page.getByRole('link', { name: 'Gamsegg' }).click();
+  await page.getByRole('link', { name: 'Silberkar' }).click();
+  await expect(url(page)).toHaveText('/lists');
+});
+
 test('the side panel is independent of the page', async ({ page }) => {
   await page.goto('/en/panel');
   const frame = page.locator('.frame-body');
@@ -70,7 +85,7 @@ test('login leads back to the requested page', async ({ page }) => {
 });
 
 test('unsaved input survives a refused step back', async ({ page }) => {
-  await page.goto('/en/tabs/way');
+  await page.goto('/en/tabs/karwinkel/way');
   await page.getByRole('link', { name: 'Unsaved input' }).click();
   await page.getByRole('textbox').fill('Great soup');
   await page.goBack();
@@ -79,7 +94,7 @@ test('unsaved input survives a refused step back', async ({ page }) => {
   await expect(page.getByRole('textbox')).toHaveValue('Great soup');
   await page.goBack();
   await page.getByRole('button', { name: 'Discard entry' }).click();
-  await expect(page).toHaveURL(/\/tabs\/way$/);
+  await expect(page).toHaveURL(/\/tabs\/karwinkel\/way$/);
 });
 
 test('a newer navigation replaces a slow one, a failed one leaves the page alone', async ({ page }) => {
@@ -106,6 +121,63 @@ test('the page appears before slow data', async ({ page }) => {
   await page.getByRole('button', { name: 'Measure again' }).click();
   await expect(page.getByTestId('weather')).toContainText('Asking');
   await expect(page.getByTestId('weather')).toContainText('°C');
+});
+
+test('data for the next page belongs to its history entry', async ({ page }) => {
+  await page.goto('/en/state');
+  const reserve = (hut: string) => page.locator('.rows li', { hasText: hut }).getByRole('link').click();
+  const reservation = page.getByTestId('reservation');
+  await reserve('Gamsegg');
+  await expect(reservation).toContainText('Gamsegg');
+  await page.getByRole('link', { name: 'Pick another hut' }).click();
+  await reserve('Silberkar');
+  await expect(reservation).toContainText('Silberkar');
+  await page.reload();
+  await expect(reservation).toContainText('Silberkar');
+  await page.goBack();
+  await expect(url(page)).toHaveText('/state');
+  await page.goBack();
+  await expect(reservation).toContainText('Gamsegg');
+});
+
+test('a preview shows the address of the full page', async ({ page, context }) => {
+  await page.goto('/en/address');
+  const frame = page.locator('.frame-body');
+  await frame.getByRole('link', { name: 'Gamsegg' }).click();
+  await expect(frame).toContainText('Preview above the list');
+  await expect(page).toHaveURL(/\/en\/address\/hut\/gamsegg$/);
+  await expect(url(page)).toHaveText('/address/hut/gamsegg');
+  await frame.getByRole('link', { name: 'Summit' }).click();
+  await expect(frame).toContainText('Closed until spring');
+  await expect(url(page)).toHaveText('/address/summit');
+  await page.goBack();
+  await expect(frame).toContainText('Preview above the list');
+  const shared = await context.newPage();
+  await shared.goto(page.url());
+  await expect(shared.locator('.frame-body')).toContainText('The full page');
+});
+
+test('only pages that were reached are counted', async ({ page }) => {
+  await page.goto('/en/progress');
+  const frame = page.locator('.frame-body');
+  await expect(page.getByTestId('busy')).toHaveText('Arrived.');
+  await frame.getByRole('link', { name: 'Nebelstein' }).click();
+  await expect(page.getByTestId('busy')).toHaveText('On the way …');
+  await frame.getByRole('link', { name: 'Gamsegg' }).click();
+  await expect(frame.getByRole('heading', { name: 'Gamsegg' })).toBeVisible();
+  await expect(page.getByTestId('views').locator('li', { hasText: 'gamsegg' })).toContainText('1');
+  await expect(page.getByTestId('views')).not.toContainText('nebelstein');
+});
+
+test('a plugin adds a page at runtime', async ({ page }) => {
+  await page.goto('/en/lazy');
+  await page.getByRole('button', { name: 'marmot' }).click();
+  await page.getByRole('link', { name: 'Marmots' }).click();
+  await expect(page.locator('.frame-body')).toContainText('They whistle');
+  await expect(page.getByTestId('flora')).toHaveText('loaded in the background');
+  await page.getByRole('link', { name: 'Knots' }).click();
+  await expect(page.locator('.frame-body')).toContainText('Figure eight');
+  expect(errors).toEqual([]);
 });
 
 test('only the marked route is preloaded', async ({ page }) => {
