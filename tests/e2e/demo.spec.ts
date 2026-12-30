@@ -33,6 +33,8 @@ test('the language is a prefix the routes do not know about', async ({ page }) =
 test('filters survive a reload and add no history entries', async ({ page }) => {
   await page.goto('/en/filters');
   await page.getByRole('link', { name: 'Highest first' }).click();
+  // Merging starts from the current URL, so let the first navigation finish.
+  await expect(url(page)).toHaveText('/filters?sort=altitude');
   await page.getByRole('searchbox').pressSequentially('kar');
   await expect(url(page)).toHaveText('/filters?sort=altitude&q=kar');
   await page.reload();
