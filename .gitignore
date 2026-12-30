@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.angular-i18n-*/
+test-results/
+playwright-report/
+src/generated/
+*.tsbuildinfo
+.DS_Store
